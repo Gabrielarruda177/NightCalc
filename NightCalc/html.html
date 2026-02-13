@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Científica Avançada</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="theme-toggle">
+                <button id="themeBtn" onclick="toggleTheme()">
+                    <span class="icon">🌙</span>
+                </button>
+            </div>
+
+            <div class="display-container">
+                <div id="history" class="history"></div>
+                <input type="text" id="display" value="0" disabled>
+            </div>
+
+            <div class="mode-toggle">
+                <button class="mode-btn active" onclick="setMode('basic')">Básico</button>
+                <button class="mode-btn" onclick="setMode('scientific')">Científico</button>
+            </div>
+
+            <div class="buttons" id="basicButtons">
+                <button onclick="clearAll()" class="function">AC</button>
+                <button onclick="deleteLast()" class="function">⌫</button>
+                <button onclick="appendValue('%')" class="operator">%</button>
+                <button onclick="appendValue('/')" class="operator">÷</button>
+
+                <button onclick="appendValue('7')" class="number">7</button>
+                <button onclick="appendValue('8')" class="number">8</button>
+                <button onclick="appendValue('9')" class="number">9</button>
+                <button onclick="appendValue('*')" class="operator">×</button>
+
+                <button onclick="appendValue('4')" class="number">4</button>
+                <button onclick="appendValue('5')" class="number">5</button>
+                <button onclick="appendValue('6')" class="number">6</button>
+                <button onclick="appendValue('-')" class="operator">-</button>
+
+                <button onclick="appendValue('1')" class="number">1</button>
+                <button onclick="appendValue('2')" class="number">2</button>
+                <button onclick="appendValue('3')" class="number">3</button>
+                <button onclick="appendValue('+')" class="operator">+</button>
+
+                <button onclick="toggleSign()" class="number">±</button>
+                <button onclick="appendValue('0')" class="number">0</button>
+                <button onclick="appendValue('.')" class="number">.</button>
+                <button onclick="calculateResult()" class="equals">=</button>
+            </div>
+
+            <div class="buttons scientific-buttons" id="scientificButtons" style="display: none;">
+                <button onclick="appendFunction('sin(')" class="sci-function">sin</button>
+                <button onclick="appendFunction('cos(')" class="sci-function">cos</button>
+                <button onclick="appendFunction('tan(')" class="sci-function">tan</button>
+                <button onclick="appendFunction('log(')" class="sci-function">log</button>
+
+                <button onclick="appendFunction('sqrt(')" class="sci-function">√</button>
+                <button onclick="appendValue('^2')" class="sci-function">x²</button>
+                <button onclick="appendValue('^')" class="sci-function">x^y</button>
+                <button onclick="appendValue('Math.PI')" class="sci-function">π</button>
+
+                <button onclick="appendValue('Math.E')" class="sci-function">e</button>
+                <button onclick="appendFunction('(')" class="sci-function">(</button>
+                <button onclick="appendFunction(')')" class="sci-function">)</button>
+                <button onclick="factorial()" class="sci-function">n!</button>
+
+                <button onclick="clearAll()" class="function">AC</button>
+                <button onclick="deleteLast()" class="function">⌫</button>
+                <button onclick="appendValue('%')" class="operator">%</button>
+                <button onclick="appendValue('/')" class="operator">÷</button>
+
+                <button onclick="appendValue('7')" class="number">7</button>
+                <button onclick="appendValue('8')" class="number">8</button>
+                <button onclick="appendValue('9')" class="number">9</button>
+                <button onclick="appendValue('*')" class="operator">×</button>
+
+                <button onclick="appendValue('4')" class="number">4</button>
+                <button onclick="appendValue('5')" class="number">5</button>
+                <button onclick="appendValue('6')" class="number">6</button>
+                <button onclick="appendValue('-')" class="operator">-</button>
+
+                <button onclick="appendValue('1')" class="number">1</button>
+                <button onclick="appendValue('2')" class="number">2</button>
+                <button onclick="appendValue('3')" class="number">3</button>
+                <button onclick="appendValue('+')" class="operator">+</button>
+
+                <button onclick="toggleSign()" class="number">±</button>
+                <button onclick="appendValue('0')" class="number">0</button>
+                <button onclick="appendValue('.')" class="number">.</button>
+                <button onclick="calculateResult()" class="equals">=</button>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>Histórico</h3>
+                    <button onclick="clearHistory()" class="clear-history">Limpar</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+            <button class="history-toggle" onclick="toggleHistory()">
+                📋 Histórico
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8V12L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title" id="modalTitle">Confirmar ação</h2>
+                <p class="modal-message" id="modalMessage">Deseja realmente limpar todo o histórico?</p>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>Esta ação não pode ser desfeita</span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" onclick="closeModal()">
+                    <span>Cancelar</span>
+                </button>
+                <button class="modal-btn modal-btn-confirm" onclick="confirmModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Confirmar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
